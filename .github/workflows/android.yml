@@ -102,7 +102,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          ./gradlew assembleDebug assembleDebugAndroidTest 2>&1 | tee ui-build.log
+          ./gradlew assembleDebug assembleDebugAndroidTest 2>&1 | tee ui-build.log || (sleep 30 && ./gradlew assembleDebug assembleDebugAndroidTest 2>&1 | tee ui-build.log)
 
       - name: Fehlerübersicht Build
         if: failure()
@@ -193,8 +193,9 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # Ein einmal fehlgeschlagener Download von Gradle-Plugins (Störung bei GitHub oder Maven) wird nach 30 s wiederholt.
       - name: Debug-APK bauen
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug || (sleep 30 && ./gradlew assembleDebug)
 
       # Tausende zufällige Eingaben (Tippen, Wischen, Zurück); Abstürze und ANRs landen im Log.
       # Der Monkey ist auf 15 Minuten begrenzt, damit die Auswertung auch bei einem hängenden Emulator läuft.
