@@ -1,4 +1,4 @@
-# FitPlan 🧘
+# RückenPlan 🧘
 
 Eine Android-App (optimiert für Samsung-Handys mit One UI) für **tägliche Rückenübungen** und die **Planung von Nahrungsergänzungsmitteln** – mit zuverlässigen Erinnerungen, geführtem Training und Fortschrittsanzeige. Alle Daten bleiben auf dem Handy, es gibt kein Konto und keine Internetverbindung.
 
@@ -6,21 +6,21 @@ Eine Android-App (optimiert für Samsung-Handys mit One UI) für **tägliche Rü
 
 ### **[⬇️ RueckenPlan.apk herunterladen](https://github.com/moster803/FitPlan/releases/latest/download/RueckenPlan.apk)**
 
-Der Link lädt immer die neueste Version. FitPlan läuft auf Android-Handys ab Android 8 (für iPhones gibt es keine Version).
+Der Link lädt immer die neueste Version. RückenPlan läuft auf Android-Handys ab Android 8 (für iPhones gibt es keine Version).
 
 1. Den Link oben **auf dem Handy** antippen – die Datei `RueckenPlan.apk` wird heruntergeladen.
 2. Die Datei öffnen: über die Meldung „Download abgeschlossen“ oder in **„Eigene Dateien“ › Downloads**.
 3. Android fragt, ob der Browser **„Unbekannte Apps installieren“** darf: Einstellungen öffnen, erlauben, zurück und **Installieren** tippen.
-4. Falls Google Play Protect warnt: **„Weitere Details“ › „Trotzdem installieren“**. FitPlan kommt nicht aus dem Play Store, deshalb die Warnung.
-5. FitPlan öffnen und der Einrichtung folgen (Name, Training, Uhrzeit, Supplements, Erlaubnisse).
+4. Falls Google Play Protect warnt: **„Weitere Details“ › „Trotzdem installieren“**. RückenPlan kommt nicht aus dem Play Store, deshalb die Warnung.
+5. RückenPlan öffnen und der Einrichtung folgen (Name, Training, Uhrzeit, Supplements, Erlaubnisse).
 
 **Updates:** Die neue Version über denselben Link laden und einfach drüber installieren – alle Daten bleiben erhalten. Was sich geändert hat, steht unter [Releases](https://github.com/moster803/FitPlan/releases).
 
 ### Damit Erinnerungen zuverlässig ankommen (vor allem auf Samsung)
 - Benachrichtigungen erlauben (fragt die App).
-- Akku-Optimierung für FitPlan ausschalten (Knopf in der App).
-- **Einstellungen › Akku › Hintergrundnutzungslimits › „Nie schlafende Apps“ › FitPlan hinzufügen.**
-- Mit **Einstellungen › Test-Benachrichtigung senden** in FitPlan prüfen, ob alles klappt.
+- Akku-Optimierung für RückenPlan ausschalten (Knopf in der App).
+- **Einstellungen › Akku › Hintergrundnutzungslimits › „Nie schlafende Apps“ › RückenPlan hinzufügen.**
+- Mit **Einstellungen › Test-Benachrichtigung senden** in RückenPlan prüfen, ob alles klappt.
 
 ## Funktionen
 
@@ -83,6 +83,7 @@ Bauen und testen:
 ```bash
 ./gradlew testDebugUnitTest   # Unit-Tests
 ./gradlew assembleRelease     # APK unter app/build/outputs/apk/release/
+./gradlew bundleRelease       # App-Bundle für Google Play unter app/build/outputs/bundle/release/
 ```
 
 Jeder Push baut und testet die App per GitHub Actions (Unit-Tests, Lint, UI-Test im Emulator, Stresstest mit zufälliger Bedienung auf Android 10 und 16). Ein Release entsteht, sobald alles grün ist, auf einem dieser Wege:
@@ -91,11 +92,11 @@ Jeder Push baut und testet die App per GitHub Actions (Unit-Tests, Lint, UI-Test
 - unter **Releases › „Draft a new release“** mit einem neuen Tag `v*`,
 - oder mit einem per `git push` hochgeladenen Tag `v*`.
 
-Der Workflow hängt dann die `FitPlan.apk` an und übernimmt die Beschreibung aus `.github/release-notes.md`.
+Der Workflow hängt dann `RueckenPlan.apk` und `RueckenPlan.aab` an und übernimmt die Beschreibung aus `.github/release-notes.md`.
 
 **Signatur:** Release-APKs sind mit `app/signing/fitplan-release.p12` signiert. Die Datei ist verschlüsselt, das Passwort steht nur im Repository-Secret `FITPLAN_KEYSTORE_PASSWORD`. Ohne dieses Secret – lokal oder in Forks – signiert Gradle mit dem Debug-Schlüssel, und der Workflow veröffentlicht nichts; vor jedem Release prüft er zusätzlich den Fingerabdruck des Zertifikats. Wer das Passwort verliert, kann keine Updates mehr bauen, die sich über die installierte App legen.
 
-> Für den Play Store wäre außerdem die Berechtigung `USE_EXACT_ALARM` zu prüfen, die Google dort nur Wecker- und Kalender-Apps erlaubt.
+**Google Play:** Jedes Release enthält zusätzlich das App-Bundle `RueckenPlan.aab` für die Play Console. Wie die App in den Play Store kommt (Formulare, geschlossener Test, Store-Texte, Grafiken), steht in [`docs/play-store/ANLEITUNG.md`](docs/play-store/ANLEITUNG.md), die Datenschutzerklärung in [`docs/datenschutz.md`](docs/datenschutz.md). Die App verzichtet auf `USE_EXACT_ALARM` und `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, weil Google Play diese Berechtigungen nur bestimmten App-Arten erlaubt.
 
 ## Wissenschaftliche Grundlage
 
@@ -115,4 +116,4 @@ Die vollständige Liste mit Links steht in der App und in `app/src/main/java/de/
 
 ## Hinweis
 
-FitPlan ersetzt keine ärztliche oder physiotherapeutische Beratung. Bei Schmerzen Übungen abbrechen und ärztlich abklären lassen. Die Supplement-Hinweise sind allgemein gehalten – Fragen zu Dosierung und Wechselwirkungen bitte mit Ärztin, Arzt oder Apotheke klären.
+RückenPlan ersetzt keine ärztliche oder physiotherapeutische Beratung. Bei Schmerzen Übungen abbrechen und ärztlich abklären lassen. Die Supplement-Hinweise sind allgemein gehalten – Fragen zu Dosierung und Wechselwirkungen bitte mit Ärztin, Arzt oder Apotheke klären.
