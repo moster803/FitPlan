@@ -241,7 +241,7 @@ fun SettingsScreen(data: AppData, onBack: () -> Unit) {
                         title = stringResource(R.string.backup_export),
                         subtitle = stringResource(R.string.backup_export_text),
                         onClick = {
-                            launchPicker(scope, snackbar, messageFailed) { exportLauncher.launch("fitplan-backup-${LocalDate.now()}.json") }
+                            launchPicker(scope, snackbar, messageFailed) { exportLauncher.launch("rueckenplan-backup-${LocalDate.now()}.json") }
                         },
                     )
                     ActionRow(

@@ -361,7 +361,7 @@ class FitRepository(
      */
     suspend fun importJson(text: String) {
         val root = AppJson.json.parseToJsonElement(text)
-        require(root is JsonObject && "schemaVersion" in root && "settings" in root) { "Kein FitPlan-Backup" }
+        require(root is JsonObject && "schemaVersion" in root && "settings" in root) { "Kein RückenPlan-Backup" }
         val imported = AppJson.json.decodeFromJsonElement(AppData.serializer(), root).sanitized()
         update { imported.copy(settings = imported.settings.copy(onboardingDone = true)) }
     }

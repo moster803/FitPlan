@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="de">
-    <string name="app_name">FitPlan</string>
+    <string name="app_name">RückenPlan</string>
 
     <!-- Allgemein -->
     <string name="add">Hinzufügen</string>
@@ -120,7 +120,7 @@
     <string name="library_subtitle">%1$d Übungen mit Anleitung und Studiengrundlage</string>
     <string name="evidence_title">Was sagt die Forschung?</string>
     <string name="evidence_subtitle">Welche Übungen bei Rückenschmerzen nachweislich helfen</string>
-    <string name="evidence_intro">Alle Übungen in FitPlan gehören zu Übungsformen, deren Wirkung bei Rücken- oder Nackenschmerzen in Leitlinien, Cochrane-Reviews oder großen Studien belegt ist. Studien untersuchen dabei meist ganze Übungsprogramme, nicht einzelne Übungen.</string>
+    <string name="evidence_intro">Alle Übungen in RückenPlan gehören zu Übungsformen, deren Wirkung bei Rücken- oder Nackenschmerzen in Leitlinien, Cochrane-Reviews oder großen Studien belegt ist. Studien untersuchen dabei meist ganze Übungsprogramme, nicht einzelne Übungen.</string>
     <string name="evidence_key_findings">Das Wichtigste in Kürze</string>
     <string name="evidence_approaches">Übungsformen im Überblick</string>
     <string name="evidence_red_flags">Warnzeichen – bitte ärztlich abklären</string>
@@ -286,7 +286,7 @@
     <!-- Supplements -->
     <string name="supplements_title">Supplements</string>
     <string name="supplements_empty_title">Noch keine Supplements</string>
-    <string name="supplements_empty_text">Plane Vitamine, Mineralstoffe &amp; Co. – FitPlan erinnert dich zur richtigen Tageszeit und behält deinen Vorrat im Blick.</string>
+    <string name="supplements_empty_text">Plane Vitamine, Mineralstoffe &amp; Co. – RückenPlan erinnert dich zur richtigen Tageszeit und behält deinen Vorrat im Blick.</string>
     <string name="supplement_add">Supplement hinzufügen</string>
     <string name="supplement_custom">Eigenes</string>
     <string name="supplement_template_title">Was möchtest du einplanen?</string>
@@ -320,7 +320,7 @@
     </plurals>
     <string name="refill">+%1$d auffüllen</string>
     <string name="slot_times_title">Einnahmezeiten</string>
-    <string name="slot_times_text">Zu diesen Uhrzeiten erinnert dich FitPlan – gesammelt für alle Supplements der Tageszeit.</string>
+    <string name="slot_times_text">Zu diesen Uhrzeiten erinnert dich RückenPlan – gesammelt für alle Supplements der Tageszeit.</string>
     <string name="slot_times_info_title">Schon genommen?</string>
     <string name="slot_times_info_text">Hast du alles abgehakt, bleibt die Erinnerung für diese Tageszeit stumm.</string>
     <string name="supplement_reminders">Supplement-Erinnerungen</string>
@@ -361,17 +361,17 @@
     <string name="settings_training">Training</string>
     <string name="settings_appearance">Darstellung</string>
     <string name="settings_data">Daten</string>
-    <string name="settings_about">Über FitPlan</string>
+    <string name="settings_about">Über RückenPlan</string>
     <string name="perm_notifications">Benachrichtigungen</string>
-    <string name="perm_notifications_text">Ohne diese Erlaubnis kann FitPlan dich nicht erinnern.</string>
+    <string name="perm_notifications_text">Ohne diese Erlaubnis kann RückenPlan dich nicht erinnern.</string>
     <string name="perm_exact">Pünktliche Erinnerungen</string>
     <string name="perm_exact_text">Erlaubt „Wecker &amp; Erinnerungen“, damit Hinweise auf die Minute genau kommen.</string>
     <string name="perm_battery">Akku-Optimierung</string>
-    <string name="perm_battery_text">Nimm FitPlan von der Akku-Optimierung aus, damit Erinnerungen nicht verschluckt werden.</string>
+    <string name="perm_battery_text">Nimm RückenPlan von der Akku-Optimierung aus, damit Erinnerungen nicht verschluckt werden: In der Liste „Alle Apps“ anzeigen lassen und die Optimierung für RückenPlan ausschalten.</string>
     <string name="perm_ok">Alles bereit ✓</string>
     <string name="perm_fix">Erlauben</string>
     <string name="samsung_title">Tipp für Samsung-Handys</string>
-    <string name="samsung_text">Einstellungen › Akku › Hintergrundnutzungslimits › „Nie schlafende Apps“ › FitPlan hinzufügen. So stellt One UI die App nie in den Tiefschlaf und Erinnerungen kommen zuverlässig.</string>
+    <string name="samsung_text">Einstellungen › Akku › Hintergrundnutzungslimits › „Nie schlafende Apps“ › RückenPlan hinzufügen. So stellt One UI die App nie in den Tiefschlaf und Erinnerungen kommen zuverlässig.</string>
     <string name="test_notification">Test-Benachrichtigung senden</string>
     <string name="test_notification_text">Prüfe, ob Erinnerungen bei dir ankommen.</string>
     <string name="test_blocked">Benachrichtigungen sind noch nicht erlaubt.</string>
@@ -401,11 +401,11 @@
     <string name="reset_all_confirm">Pläne, Supplements und der komplette Verlauf werden unwiderruflich gelöscht.</string>
     <string name="reset_all_action">Alles löschen</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_text">Deine Daten bleiben auf deinem Handy – FitPlan braucht weder Konto noch Internet.</string>
-    <string name="about_disclaimer">FitPlan ersetzt keine ärztliche oder physiotherapeutische Beratung. Bei Schmerzen Übungen abbrechen und ärztlich abklären lassen.</string>
+    <string name="about_text">Deine Daten bleiben auf deinem Handy – RückenPlan braucht weder Konto noch Internet.</string>
+    <string name="about_disclaimer">RückenPlan ersetzt keine ärztliche oder physiotherapeutische Beratung. Bei Schmerzen Übungen abbrechen und ärztlich abklären lassen.</string>
 
     <!-- Einrichtung -->
-    <string name="onboarding_welcome_title">Willkommen bei FitPlan</string>
+    <string name="onboarding_welcome_title">Willkommen bei RückenPlan</string>
     <string name="onboarding_welcome_text">Dein Begleiter für einen starken Rücken – in wenigen Minuten am Tag.</string>
     <string name="onboarding_feature_plans">Geführte Trainingspläne mit Timer und Sprachansagen</string>
     <string name="onboarding_feature_reminders">Tägliche Erinnerungen – mit Nachhaken, falls du es vergisst</string>
@@ -415,8 +415,8 @@
     <string name="onboarding_start">Los geht\'s</string>
     <string name="onboarding_training_title">Dein Training</string>
     <string name="onboarding_training_text">Wähle einen oder mehrere Pläne. Du kannst sie jederzeit anpassen oder eigene Übungen ergänzen.</string>
-    <string name="onboarding_time_title">Wann soll FitPlan dich erinnern?</string>
-    <string name="onboarding_time_text">Gilt für den ersten ausgewählten Plan. Abends hakt FitPlan nach, falls du noch nicht trainiert hast.</string>
+    <string name="onboarding_time_title">Wann soll RückenPlan dich erinnern?</string>
+    <string name="onboarding_time_text">Gilt für den ersten ausgewählten Plan. Abends hakt RückenPlan nach, falls du noch nicht trainiert hast.</string>
     <string name="onboarding_other_time">Andere Uhrzeit…</string>
     <string name="onboarding_supplements_title">Nimmst du Nahrungsergänzung?</string>
     <string name="onboarding_supplements_text">Tippe an, was du einplanen möchtest. Dosis, Uhrzeit und Vorrat lassen sich später anpassen – oder überspring diesen Schritt.</string>
@@ -449,7 +449,7 @@
     <string name="notif_test_text">So sehen deine Erinnerungen aus.</string>
 
     <!-- Widget -->
-    <string name="widget_name">FitPlan Heute</string>
+    <string name="widget_name">RückenPlan Heute</string>
     <string name="widget_description">Serie, heutiges Training und Supplements auf einen Blick</string>
     <plurals name="widget_streak_label">
         <item quantity="one">Tag in Folge</item>

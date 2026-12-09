@@ -1,16 +1,13 @@
-## FitPlan – Rückenübungen & Supplements
+## RückenPlan – Rückenübungen & Supplements
 
-FitPlan erinnert dich an deine täglichen Rückenübungen, führt dich mit Timer und Sprachansagen durchs Training und plant deine Nahrungsergänzungsmittel. Alle Daten bleiben auf dem Handy – kein Konto, keine Internetverbindung.
+RückenPlan erinnert dich an deine täglichen Rückenübungen, führt dich mit Timer und Sprachansagen durchs Training und plant deine Nahrungsergänzungsmittel. Alle Daten bleiben auf dem Handy – kein Konto, keine Internetverbindung.
 
-### Neu in Version 1.1.0
-- **FitPlan ist jetzt öffentlich auf GitHub**, Updates sind mit einem neuen, geheimen Schlüssel signiert.
-- **Wer Version 1.0.x installiert hat, muss FitPlan einmal neu installieren** – Android nimmt die neue Version wegen des neuen Schlüssels nicht als Update an:
-  1. In FitPlan unter **Einstellungen › „Backup speichern“** eine Sicherung anlegen.
-  2. FitPlan deinstallieren und diese Version installieren.
-  3. Die Einrichtung kurz durchtippen, dann unter **Einstellungen › „Backup wiederherstellen“** die Sicherung laden.
-
-  Spätere Updates lassen sich wieder einfach drüberinstallieren.
-- Enthält alle Fehlerbehebungen aus 1.0.1: kein Schließen der App mehr durch doppeltes Tippen, robustere Backups, Serie und Erinnerungen.
+### Neu in Version 1.2.0
+- **FitPlan heißt jetzt RückenPlan.** Den Namen „Fitplan“ trägt schon eine große Fitness-App, der neue Name passt außerdem besser zum Inhalt. Deine Daten bleiben beim Update erhalten.
+- **Vorbereitet für Google Play:** Zusätzlich zur APK gibt es das App-Bundle `RueckenPlan.aab` für die Play Console.
+- **Pünktliche Erinnerungen ab Android 14:** Die Erlaubnis „Wecker & Erinnerungen“ erteilst du jetzt selbst. RückenPlan zeigt in der Einrichtung und in den Einstellungen einen Knopf dafür.
+- **Akku-Optimierung:** Der Knopf öffnet jetzt die Liste „Akkuverbrauch optimieren“. Dort die Optimierung für RückenPlan ausschalten.
+- Backups heißen jetzt `rueckenplan-backup-….json`. Ältere FitPlan-Backups lassen sich weiterhin laden.
 
 ### Funktionen
 - **Evidenzbasierte Übungsbibliothek** mit 40 Übungen aus acht Übungsformen, deren Wirkung bei Rücken- bzw. Nackenschmerzen in Leitlinien, Cochrane-Reviews oder großen Studien belegt ist: Pilates, Stabilisation, Kräftigung, Yoga, Dehnung, McKenzie, Gehen sowie Nacken & Schultern.
@@ -22,13 +19,13 @@ FitPlan erinnert dich an deine täglichen Rückenübungen, führt dich mit Timer
 - **Serie, Verlauf und Rückengefühl-Diagramm**, Homescreen-Widget, Hell-/Dunkelmodus und Backup.
 
 ### Installation auf dem Samsung-Handy
-1. Unten bei **Assets** die Datei `FitPlan.apk` herunterladen.
+1. Unten bei **Assets** die Datei `RueckenPlan.apk` herunterladen.
 2. Die Datei auf dem Handy öffnen, z. B. über „Eigene Dateien“ › Downloads.
 3. Die Frage nach **„Unbekannte Apps installieren“** erlauben und, falls Play Protect warnt, **„Trotzdem installieren“** wählen.
-4. FitPlan öffnen und den Einrichtungsassistenten durchgehen.
+4. RückenPlan öffnen und den Einrichtungsassistenten durchgehen.
 
-Damit Erinnerungen zuverlässig ankommen: Akku-Optimierung für FitPlan ausschalten (Knopf in der App) und unter **Einstellungen › Akku › Hintergrundnutzungslimits › „Nie schlafende Apps“** FitPlan hinzufügen.
+Damit Erinnerungen zuverlässig ankommen: In der App „Wecker & Erinnerungen“ erlauben und die Akku-Optimierung ausschalten (Knöpfe in der App). Außerdem unter **Einstellungen › Akku › Hintergrundnutzungslimits › „Nie schlafende Apps“** RückenPlan hinzufügen.
 
 Spätere Versionen einfach über die alte installieren – die Daten bleiben erhalten.
 
-> FitPlan ersetzt keine ärztliche oder physiotherapeutische Beratung. Bei Schmerzen Übungen abbrechen und ärztlich abklären lassen.
+> RückenPlan ersetzt keine ärztliche oder physiotherapeutische Beratung. Bei Schmerzen Übungen abbrechen und ärztlich abklären lassen.

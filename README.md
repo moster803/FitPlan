@@ -4,11 +4,11 @@ Eine Android-App (optimiert für Samsung-Handys mit One UI) für **tägliche Rü
 
 ## 📲 Installation (Android)
 
-### **[⬇️ FitPlan.apk herunterladen](https://github.com/moster803/FitPlan/releases/latest/download/FitPlan.apk)**
+### **[⬇️ RueckenPlan.apk herunterladen](https://github.com/moster803/FitPlan/releases/latest/download/RueckenPlan.apk)**
 
 Der Link lädt immer die neueste Version. FitPlan läuft auf Android-Handys ab Android 8 (für iPhones gibt es keine Version).
 
-1. Den Link oben **auf dem Handy** antippen – die Datei `FitPlan.apk` wird heruntergeladen.
+1. Den Link oben **auf dem Handy** antippen – die Datei `RueckenPlan.apk` wird heruntergeladen.
 2. Die Datei öffnen: über die Meldung „Download abgeschlossen“ oder in **„Eigene Dateien“ › Downloads**.
 3. Android fragt, ob der Browser **„Unbekannte Apps installieren“** darf: Einstellungen öffnen, erlauben, zurück und **Installieren** tippen.
 4. Falls Google Play Protect warnt: **„Weitere Details“ › „Trotzdem installieren“**. FitPlan kommt nicht aus dem Play Store, deshalb die Warnung.

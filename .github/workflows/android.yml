@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   build:
-    name: Testen & APK bauen
+    name: Testen, APK & App-Bundle bauen
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -35,29 +35,33 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Unit-Tests, Lint und APK
+      # APK für GitHub-Releases, App-Bundle (AAB) für Google Play.
+      - name: Unit-Tests, Lint, APK und App-Bundle
         env:
           FITPLAN_KEYSTORE_PASSWORD: ${{ secrets.FITPLAN_KEYSTORE_PASSWORD }}
         run: |
           set -o pipefail
-          ./gradlew --continue testDebugUnitTest lintDebug assembleRelease 2>&1 | tee build.log
+          ./gradlew --continue testDebugUnitTest lintDebug assembleRelease bundleRelease 2>&1 | tee build.log
 
       - name: Fehlerübersicht
         if: failure()
         run: |
           grep -E "^e: |: Error: |FAILED|What went wrong|^> " build.log | head -150 || true
 
-      - name: APK umbenennen
+      - name: APK und App-Bundle umbenennen
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/FitPlan.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/RueckenPlan.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/RueckenPlan.aab
           ls -la dist/
 
-      - name: APK hochladen
+      - name: APK und App-Bundle hochladen
         uses: actions/upload-artifact@v5
         with:
-          name: FitPlan-apk
-          path: dist/FitPlan.apk
+          name: RueckenPlan-app
+          path: |
+            dist/RueckenPlan.apk
+            dist/RueckenPlan.aab
 
       - name: Berichte hochladen
         if: always()
@@ -296,11 +300,11 @@ jobs:
           echo "Release: ${tag:-keins}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - name: APK holen
+      - name: APK und App-Bundle holen
         if: steps.version.outputs.tag != ''
         uses: actions/download-artifact@v5
         with:
-          name: FitPlan-apk
+          name: RueckenPlan-app
           path: dist
 
       # Veröffentlicht wird nur, was mit dem Release-Schlüssel signiert ist – nie ein Debug-Build.
@@ -320,11 +324,19 @@ jobs:
             fi
           done
           echo "apksigner: ${apksigner:-nicht gefunden}"
-          "$apksigner" verify --print-certs dist/FitPlan.apk 2>&1 | tee certs.txt
+          "$apksigner" verify --print-certs dist/RueckenPlan.apk 2>&1 | tee certs.txt
           actual=$(grep -oiE 'SHA-256 digest: [0-9a-f]{64}' certs.txt | head -n 1 | awk '{print tolower($3)}' || true)
           echo "Zertifikat der APK: ${actual:-keins}"
           if [[ "$actual" != "$RELEASE_CERT_SHA256" ]]; then
             echo "::error::Die APK ist nicht mit dem Release-Schlüssel signiert."
+            exit 1
+          fi
+          # Das App-Bundle ist per JAR-Signatur signiert; Google Play merkt sich dieses Zertifikat als Upload-Schlüssel.
+          keytool -printcert -jarfile dist/RueckenPlan.aab 2>&1 | tee aab-certs.txt
+          bundle=$(grep -oE 'SHA256: [0-9A-Fa-f:]{95}' aab-certs.txt | head -n 1 | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f' || true)
+          echo "Zertifikat des App-Bundles: ${bundle:-keins}"
+          if [[ "$bundle" != "$RELEASE_CERT_SHA256" ]]; then
+            echo "::error::Das App-Bundle ist nicht mit dem Release-Schlüssel signiert."
             exit 1
           fi
 
@@ -335,6 +347,8 @@ jobs:
           tag_name: ${{ steps.version.outputs.tag }}
           # Fehlt der Tag noch, legt die Action ihn auf dem gebauten Commit an.
           target_commitish: ${{ github.sha }}
-          name: FitPlan ${{ steps.version.outputs.tag }}
+          name: RückenPlan ${{ steps.version.outputs.tag }}
           body_path: .github/release-notes.md
-          files: dist/FitPlan.apk
+          files: |
+            dist/RueckenPlan.apk
+            dist/RueckenPlan.aab

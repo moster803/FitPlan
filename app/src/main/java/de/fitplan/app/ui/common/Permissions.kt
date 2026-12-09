@@ -121,10 +121,10 @@ fun ReminderPermissions(modifier: Modifier = Modifier) {
             text = stringResource(R.string.perm_battery_text),
             ok = batteryOk,
             onFix = {
-                @Suppress("BatteryLife")
+                // Die Liste „Akkuverbrauch optimieren“ braucht keine Sonderberechtigung (Google-Play-Richtlinie).
                 context.startSafely(
-                    Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:${context.packageName}".toUri()),
                     Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()),
                 )
             },
         )

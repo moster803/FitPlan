@@ -5,12 +5,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- Pünktliche Erinnerungen: Android 12 nutzt SCHEDULE_EXACT_ALARM, ab Android 13 USE_EXACT_ALARM. -->
-    <uses-permission
-        android:name="android.permission.SCHEDULE_EXACT_ALARM"
-        android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Pünktliche Erinnerungen. Ab Android 14 erteilt man „Wecker & Erinnerungen“ in der App selbst.
+         USE_EXACT_ALARM und REQUEST_IGNORE_BATTERY_OPTIMIZATIONS erlaubt Google Play nur Wecker-,
+         Kalender- bzw. wenigen anderen Apps; die Akku-Ausnahme stellt man deshalb in den Einstellungen ein. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
         android:name=".FitPlanApp"

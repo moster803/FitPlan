@@ -60,9 +60,10 @@ class SmokeTest {
     /**
      * Speichert eine verkleinerte JPEG-Aufnahme, klein genug für das CI-Log. Screenshots dienen nur
      * der Kontrolle: Liefert der Emulator kein Bild (PixelCopy-Hänger), wird es erneut versucht und
-     * notfalls übersprungen, statt den Test scheitern zu lassen.
+     * notfalls übersprungen, statt den Test scheitern zu lassen. Mit [store] wird zusätzlich ein
+     * PNG in voller Auflösung unter `store/` abgelegt – Vorlage für die Bilder im Play Store.
      */
-    private fun screenshot(name: String) {
+    private fun screenshot(name: String, store: Boolean = false) {
         repeat(3) { attempt ->
             compose.waitForIdle()
             val bitmap = runCatching { compose.onAllNodes(isRoot()).onLast().captureToImage().asAndroidBitmap() }
@@ -72,6 +73,10 @@ class SmokeTest {
                 val width = 432
                 val scaled = Bitmap.createScaledBitmap(bitmap, width, bitmap.height * width / bitmap.width, true)
                 File(outputDir, "$name.jpg").outputStream().use { scaled.compress(Bitmap.CompressFormat.JPEG, 72, it) }
+                if (store) {
+                    val storeDir = File(outputDir, "store").apply { mkdirs() }
+                    File(storeDir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                }
                 return
             }
             Thread.sleep(1_000)
@@ -108,7 +113,7 @@ class SmokeTest {
 
     private fun walkThrough() {
         // Einrichtung
-        waitForText("Willkommen bei FitPlan")
+        waitForText("Willkommen bei RückenPlan")
         compose.onNodeWithText("Wie dürfen wir dich nennen? (optional)").performTextInput("Mo")
         screenshot("01_willkommen")
         compose.onNodeWithText("Los geht's").performClick()
@@ -118,7 +123,7 @@ class SmokeTest {
         waitForText("Nimmst du Nahrungsergänzung?")
         compose.onNodeWithText("☀️ Vitamin D3").performClick()
         compose.onNodeWithText("🌙 Magnesium").performClick()
-        screenshot("03_supplement_auswahl")
+        screenshot("03_supplement_auswahl", store = true)
         compose.onNodeWithText("Weiter").performClick()
         waitForText("Damit Erinnerungen ankommen")
         screenshot("04_erinnerungen")
@@ -126,7 +131,7 @@ class SmokeTest {
 
         // Startseite
         waitForText("Training heute")
-        screenshot("05_heute")
+        screenshot("05_heute", store = true)
         val app = compose.activity.container
         val data = runBlocking { app.repository.current() }
         assertEquals("Mo", data.settings.name)
@@ -152,7 +157,7 @@ class SmokeTest {
         scrollTo("Starten")
         compose.onNodeWithText("Starten").performClick()
         waitForText("Erledigt")
-        screenshot("08_player_uebung")
+        screenshot("08_player_uebung", store = true)
         compose.onNodeWithText("Erledigt").performClick()
         screenshot("09_player_pause")
         var guard = 0
@@ -162,7 +167,7 @@ class SmokeTest {
         }
         waitForText("Geschafft!")
         compose.onNodeWithText("🙂").performClick()
-        screenshot("10_geschafft")
+        screenshot("10_geschafft", store = true)
         compose.onNodeWithText("Fertig").performClick()
         waitForText("Erledigt um", substring = true)
         waitForText("🙂", substring = true)
@@ -174,7 +179,7 @@ class SmokeTest {
         // Training
         tab("Training").performClick()
         waitForText("Übungsbibliothek")
-        screenshot("12_training")
+        screenshot("12_training", store = true)
         compose.onNodeWithText("Rücken täglich").performClick()
         waitForText("Plan bearbeiten")
         screenshot("13_plan_editor")
@@ -193,7 +198,7 @@ class SmokeTest {
         waitForText("Tiefe Bauchmuskeln aktivieren")
         compose.onNodeWithText("Tiefe Bauchmuskeln aktivieren").performClick()
         waitForText("Wissenschaftliche Grundlage", substring = true)
-        screenshot("15_bibliothek")
+        screenshot("15_bibliothek", store = true)
         compose.onNodeWithText("Was sagt die Forschung?").performClick()
         waitForText("Das Wichtigste in Kürze")
         screenshot("15b_forschung")
@@ -204,7 +209,7 @@ class SmokeTest {
         // Supplements
         tab("Supplements").performClick()
         waitForText("Diese Woche eingenommen")
-        screenshot("16_supplements")
+        screenshot("16_supplements", store = true)
         compose.onNodeWithText("Magnesium").performClick()
         waitForText("Supplement bearbeiten")
         screenshot("17_supplement_editor")
@@ -213,7 +218,7 @@ class SmokeTest {
         // Verlauf
         tab("Verlauf").performClick()
         waitForText("Rückengefühl")
-        screenshot("18_verlauf")
+        screenshot("18_verlauf", store = true)
 
         // Einstellungen: Schalter umlegen, Design wechseln, Namen speichern
         tab("Heute").performClick()
@@ -245,7 +250,7 @@ class SmokeTest {
         // Dunkles Design
         runBlocking { app.repository.updateSettings { it.copy(themeMode = ThemeMode.DARK) } }
         waitForText("Training heute")
-        screenshot("20_heute_dunkel")
+        screenshot("20_heute_dunkel", store = true)
         tab("Supplements").performClick()
         waitForText("Diese Woche eingenommen")
         screenshot("21_supplements_dunkel")
