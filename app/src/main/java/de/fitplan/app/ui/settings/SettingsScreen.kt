@@ -149,13 +149,14 @@ fun SettingsScreen(data: AppData, onBack: () -> Unit) {
             item { ReminderPermissions() }
             item {
                 Group {
-                    SwitchRow(
+                    ReminderSoundRows(settings, snackbar) { transform -> update(transform) }
+                    SettingsSwitchRow(
                         title = stringResource(R.string.supplement_reminders),
                         subtitle = stringResource(R.string.supplement_reminders_text),
                         checked = settings.supplementReminders,
                         onChange = { on -> update { it.copy(supplementReminders = on) } },
                     )
-                    SwitchRow(
+                    SettingsSwitchRow(
                         title = stringResource(R.string.low_stock_alerts),
                         subtitle = stringResource(R.string.low_stock_alerts_text),
                         checked = settings.lowStockAlerts,
@@ -179,13 +180,13 @@ fun SettingsScreen(data: AppData, onBack: () -> Unit) {
             item { SectionHeader(stringResource(R.string.settings_training)) }
             item {
                 Group {
-                    SwitchRow(stringResource(R.string.setting_sound), stringResource(R.string.setting_sound_text), settings.sound) { on ->
+                    SettingsSwitchRow(stringResource(R.string.setting_sound), stringResource(R.string.setting_sound_text), settings.sound) { on ->
                         update { it.copy(sound = on) }
                     }
-                    SwitchRow(stringResource(R.string.setting_vibration), null, settings.vibration) { on ->
+                    SettingsSwitchRow(stringResource(R.string.setting_vibration), null, settings.vibration) { on ->
                         update { it.copy(vibration = on) }
                     }
-                    SwitchRow(stringResource(R.string.setting_voice), stringResource(R.string.setting_voice_text), settings.voice) { on ->
+                    SettingsSwitchRow(stringResource(R.string.setting_voice), stringResource(R.string.setting_voice_text), settings.voice) { on ->
                         update { it.copy(voice = on) }
                     }
                     Column(Modifier.padding(16.dp)) {
@@ -226,7 +227,7 @@ fun SettingsScreen(data: AppData, onBack: () -> Unit) {
                         }
                     }
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        SwitchRow(stringResource(R.string.setting_dynamic), stringResource(R.string.setting_dynamic_text), settings.dynamicColor) { on ->
+                        SettingsSwitchRow(stringResource(R.string.setting_dynamic), stringResource(R.string.setting_dynamic_text), settings.dynamicColor) { on ->
                             update { it.copy(dynamicColor = on) }
                         }
                     }
@@ -241,7 +242,7 @@ fun SettingsScreen(data: AppData, onBack: () -> Unit) {
                         title = stringResource(R.string.backup_export),
                         subtitle = stringResource(R.string.backup_export_text),
                         onClick = {
-                            launchPicker(scope, snackbar, messageFailed) { exportLauncher.launch("rueckenplan-backup-${LocalDate.now()}.json") }
+                            launchPicker(scope, snackbar, messageFailed) { exportLauncher.launch("medinizer-backup-${LocalDate.now()}.json") }
                         },
                     )
                     ActionRow(
@@ -344,7 +345,7 @@ private fun Group(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SettingsSwitchRow(title: String, subtitle: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()

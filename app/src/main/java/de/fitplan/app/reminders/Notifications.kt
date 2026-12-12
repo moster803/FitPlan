@@ -11,6 +11,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.net.toUri
 import de.fitplan.app.MainActivity
 import de.fitplan.app.R
@@ -19,6 +20,8 @@ import de.fitplan.app.core.logic.daysLeft
 import de.fitplan.app.core.logic.estimatedMinutes
 import de.fitplan.app.core.model.AppData
 import de.fitplan.app.core.model.IntakeHint
+import de.fitplan.app.core.model.ReminderSound
+import de.fitplan.app.core.model.Settings
 import de.fitplan.app.core.model.Supplement
 import de.fitplan.app.core.model.TimeSlot
 import de.fitplan.app.core.model.WorkoutPlan
@@ -28,23 +31,66 @@ import java.time.LocalDate
 class Notifications(private val context: Context) {
 
     private val manager = NotificationManagerCompat.from(context)
+    private val system = context.getSystemService(NotificationManager::class.java)
+    private val prefs = context.getSharedPreferences("notification_channels", Context.MODE_PRIVATE)
 
+    /** Beim Start: Kanäle mit dem zuletzt eingestellten Ton anlegen, bis die Daten geladen sind. */
     fun createChannels() {
-        val system = context.getSystemService(NotificationManager::class.java)
+        system.createNotificationChannel(
+            NotificationChannel(CHANNEL_STOCK, context.getString(R.string.channel_stock), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = context.getString(R.string.channel_stock_desc)
+            },
+        )
+        val workout = prefs.getString(KEY_WORKOUT, null)
+        val supplements = prefs.getString(KEY_SUPPLEMENTS, null)
+        if (workout == null || supplements == null || system.getNotificationChannel(workout) == null || system.getNotificationChannel(supplements) == null) {
+            applySound(Settings(), force = true)
+        }
+    }
+
+    /**
+     * Stellt den Erinnerungston ein. Android erlaubt nicht, den Ton eines bestehenden Kanals zu ändern;
+     * deshalb bekommt jede Ton-Einstellung eigene Kanäle, und die alten werden entfernt.
+     */
+    @Synchronized
+    fun applySound(settings: Settings, force: Boolean = false) {
+        val uri = ReminderSounds.uri(context, settings)
+        val key = buildString {
+            append(settings.reminderSound.name.lowercase())
+            if (settings.reminderSound == ReminderSound.CUSTOM) append('_').append(Integer.toHexString(uri.toString().hashCode()))
+            append(if (settings.reminderAlarmVolume) "_laut" else "")
+        }
+        val workoutId = "${CHANNEL_WORKOUT}_$key"
+        val supplementsId = "${CHANNEL_SUPPLEMENTS}_$key"
+        val oldWorkout = prefs.getString(KEY_WORKOUT, null)
+        val oldSupplements = prefs.getString(KEY_SUPPLEMENTS, null)
+        if (!force && oldWorkout == workoutId && oldSupplements == supplementsId &&
+            system.getNotificationChannel(workoutId) != null && system.getNotificationChannel(supplementsId) != null
+        ) {
+            return
+        }
+        val attributes = ReminderSounds.attributes(settings.reminderAlarmVolume)
         system.createNotificationChannels(
             listOf(
-                NotificationChannel(CHANNEL_WORKOUT, context.getString(R.string.channel_workout), NotificationManager.IMPORTANCE_HIGH).apply {
+                NotificationChannel(workoutId, context.getString(R.string.channel_workout), NotificationManager.IMPORTANCE_HIGH).apply {
                     description = context.getString(R.string.channel_workout_desc)
+                    setSound(uri, attributes)
                 },
-                NotificationChannel(CHANNEL_SUPPLEMENTS, context.getString(R.string.channel_supplements), NotificationManager.IMPORTANCE_HIGH).apply {
+                NotificationChannel(supplementsId, context.getString(R.string.channel_supplements), NotificationManager.IMPORTANCE_HIGH).apply {
                     description = context.getString(R.string.channel_supplements_desc)
-                },
-                NotificationChannel(CHANNEL_STOCK, context.getString(R.string.channel_stock), NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = context.getString(R.string.channel_stock_desc)
+                    setSound(uri, attributes)
                 },
             ),
         )
+        // Alte Kanäle entfernen, auch die aus Versionen vor der Tonauswahl.
+        (setOf(oldWorkout, oldSupplements, CHANNEL_WORKOUT, CHANNEL_SUPPLEMENTS) - setOf(workoutId, supplementsId))
+            .filterNotNull()
+            .forEach { system.deleteNotificationChannel(it) }
+        prefs.edit { putString(KEY_WORKOUT, workoutId).putString(KEY_SUPPLEMENTS, supplementsId) }
     }
+
+    private fun workoutChannel(): String = prefs.getString(KEY_WORKOUT, null) ?: CHANNEL_WORKOUT
+    private fun supplementsChannel(): String = prefs.getString(KEY_SUPPLEMENTS, null) ?: CHANNEL_SUPPLEMENTS
 
     fun canPost(): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -69,7 +115,8 @@ class Notifications(private val context: Context) {
         }
         val open = activityIntent(MainActivity.OPEN_PLAYER, plan.id, requestCode = plan.id.hashCode())
         val kind = if (followUp) AlarmKind.WORKOUT_FOLLOW_UP else AlarmKind.WORKOUT
-        val notification = NotificationCompat.Builder(context, CHANNEL_WORKOUT)
+        applySound(data.settings)
+        val notification = NotificationCompat.Builder(context, workoutChannel())
             .setSmallIcon(R.drawable.ic_stat_fitplan)
             .setColor(ContextCompat.getColor(context, R.color.brand))
             .setContentTitle(title)
@@ -97,7 +144,7 @@ class Notifications(private val context: Context) {
         }
         val title = context.getString(R.string.notif_supplements_title, context.getString(slot.label))
         inbox.setBigContentTitle(title)
-        val notification = NotificationCompat.Builder(context, CHANNEL_SUPPLEMENTS)
+        val notification = NotificationCompat.Builder(context, supplementsChannel())
             .setSmallIcon(R.drawable.ic_stat_fitplan)
             .setColor(ContextCompat.getColor(context, R.color.brand))
             .setContentTitle(title)
@@ -127,7 +174,7 @@ class Notifications(private val context: Context) {
     }
 
     fun showTest() {
-        val notification = NotificationCompat.Builder(context, CHANNEL_WORKOUT)
+        val notification = NotificationCompat.Builder(context, workoutChannel())
             .setSmallIcon(R.drawable.ic_stat_fitplan)
             .setColor(ContextCompat.getColor(context, R.color.brand))
             .setContentTitle(context.getString(R.string.notif_test_title))
@@ -174,6 +221,8 @@ class Notifications(private val context: Context) {
         const val CHANNEL_WORKOUT = "workout"
         const val CHANNEL_SUPPLEMENTS = "supplements"
         const val CHANNEL_STOCK = "stock"
+        private const val KEY_WORKOUT = "workout_channel"
+        private const val KEY_SUPPLEMENTS = "supplements_channel"
         private const val TEST_ID = 9999
         private const val WORKOUT_ID = 1000
         private const val STOCK_ID = 3000

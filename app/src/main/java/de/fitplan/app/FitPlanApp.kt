@@ -25,6 +25,8 @@ class FitPlanApp : Application() {
                 .debounce(300)
                 .collect { data ->
                     // Ein Fehler darf die Sammlung nicht beenden, sonst würden spätere Änderungen nicht mehr geplant.
+                    runCatching { container.notifications.applySound(data.settings) }
+                        .onFailure { Log.e(AppContainer.TAG, "Erinnerungston konnte nicht eingestellt werden", it) }
                     runCatching { container.scheduler.reschedule(data) }
                         .onFailure { Log.e(AppContainer.TAG, "Erinnerungen konnten nicht geplant werden", it) }
                     container.widgets.updateAll()

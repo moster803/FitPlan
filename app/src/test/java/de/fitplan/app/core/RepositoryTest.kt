@@ -16,6 +16,7 @@ import de.fitplan.app.core.logic.longestStreak
 import de.fitplan.app.core.model.ALL_DAYS
 import de.fitplan.app.core.model.AppData
 import de.fitplan.app.core.model.Reminder
+import de.fitplan.app.core.model.ReminderSound
 import de.fitplan.app.core.model.Settings
 import de.fitplan.app.core.model.TimeSlot
 import de.fitplan.app.core.model.WEEKDAYS
@@ -65,6 +66,15 @@ class RepositoryTest {
     fun `unknown fields are ignored for forward compatibility`() {
         val decoded = AppJson.decode("""{"schemaVersion":1,"neuesFeld":true,"settings":{"name":"Mo","x":1}}""")
         assertEquals("Mo", decoded.settings.name)
+    }
+
+    @Test
+    fun `older data gets the audible signal tone and keeps a chosen tone`() {
+        val old = AppJson.decode("""{"schemaVersion":1,"settings":{"name":"Mo","sound":false}}""")
+        assertEquals(ReminderSound.SIGNAL, old.settings.reminderSound)
+        assertEquals(false, old.settings.reminderAlarmVolume)
+        val custom = AppData(settings = Settings(reminderSound = ReminderSound.CUSTOM, customSoundUri = "content://media/1", customSoundName = "Mein Ton", reminderAlarmVolume = true))
+        assertEquals(custom, AppJson.decode(AppJson.encode(custom)))
     }
 
     @Test

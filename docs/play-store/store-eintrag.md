@@ -5,7 +5,7 @@ Alles zum Kopieren: In der Play Console unter **Wachstum › Store-Präsenz › 
 ## App-Name (max. 30 Zeichen)
 
 ```
-RückenPlan – Rückenübungen
+Medinizer – Rückenübungen
 ```
 
 ## Kurzbeschreibung (max. 80 Zeichen)
@@ -17,7 +17,7 @@ Tägliche Rückenübungen mit Anleitung & Erinnerung – plus Supplement-Planer.
 ## Vollständige Beschreibung (max. 4000 Zeichen)
 
 ```
-RückenPlan hilft dir, jeden Tag etwas für deinen Rücken zu tun – mit fertigen Übungsplänen, einem geführten Training und Erinnerungen, die pünktlich kommen. Dazu planst du deine Nahrungsergänzungsmittel und behältst deinen Vorrat im Blick.
+Medinizer hilft dir, jeden Tag etwas für deinen Rücken zu tun – mit fertigen Übungsplänen, einem geführten Training und Erinnerungen, die pünktlich kommen. Dazu planst du deine Nahrungsergänzungsmittel und behältst deinen Vorrat im Blick.
 
 Alle Daten bleiben auf deinem Handy: kein Konto, keine Werbung, kein Internet nötig.
 
@@ -40,6 +40,7 @@ ERINNERUNGEN, DIE ANKOMMEN
 • Tägliche Erinnerung pro Plan, nur an deinen Trainingstagen
 • Sanftes Nachhaken am Abend, falls das Training noch offen ist
 • Direkt in der Benachrichtigung: Starten, In 30 Min. oder Schon erledigt
+• Gut hörbare Erinnerungstöne zur Auswahl – oder dein eigener Ton, auf Wunsch in Weckerlautstärke
 • Hinweise für zuverlässige Erinnerungen, besonders auf Samsung-Handys
 
 SUPPLEMENTS IM GRIFF
@@ -55,7 +56,7 @@ MOTIVATION & ÜBERBLICK
 • Hell- und Dunkelmodus, Backup zum Mitnehmen aufs neue Handy
 
 WICHTIGER HINWEIS
-RückenPlan ersetzt keine ärztliche oder physiotherapeutische Beratung. Bei Schmerzen Übungen abbrechen und ärztlich abklären lassen. Die Hinweise zu Supplements sind allgemein gehalten – Fragen zu Dosierung und Wechselwirkungen bitte mit Arzt, Ärztin oder Apotheke klären.
+Medinizer ersetzt keine ärztliche oder physiotherapeutische Beratung. Bei Schmerzen Übungen abbrechen und ärztlich abklären lassen. Die Hinweise zu Supplements sind allgemein gehalten – Fragen zu Dosierung und Wechselwirkungen bitte mit Arzt, Ärztin oder Apotheke klären.
 ```
 
 ## Grafiken

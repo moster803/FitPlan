@@ -2,12 +2,12 @@
 
 RückenPlan erinnert dich an deine täglichen Rückenübungen, führt dich mit Timer und Sprachansagen durchs Training und plant deine Nahrungsergänzungsmittel. Alle Daten bleiben auf dem Handy – kein Konto, keine Internetverbindung.
 
-### Neu in Version 1.2.0
-- **FitPlan heißt jetzt RückenPlan.** Den Namen „Fitplan“ trägt schon eine große Fitness-App, der neue Name passt außerdem besser zum Inhalt. Deine Daten bleiben beim Update erhalten.
-- **Vorbereitet für Google Play:** Zusätzlich zur APK gibt es das App-Bundle `RueckenPlan.aab` für die Play Console.
-- **Pünktliche Erinnerungen ab Android 14:** Die Erlaubnis „Wecker & Erinnerungen“ erteilst du jetzt selbst. RückenPlan zeigt in der Einrichtung und in den Einstellungen einen Knopf dafür.
-- **Akku-Optimierung:** Der Knopf öffnet jetzt die Liste „Akkuverbrauch optimieren“. Dort die Optimierung für RückenPlan ausschalten.
-- Backups heißen jetzt `rueckenplan-backup-….json`. Ältere FitPlan-Backups lassen sich weiterhin laden.
+### Neu in Version 1.3.0
+- **Die App heißt jetzt Medinizer.** Deine Daten bleiben beim Update erhalten.
+- **Besser hörbare Erinnerungen:** Vier neue, kräftige Erinnerungstöne – Signal, Klingeln, Gong und Glöckchen. Neuer Standard ist das gut hörbare „Signal“.
+- **Erinnerungston frei wählbar** unter **Einstellungen › Erinnerungston**: einer der neuen Töne, der Standardton des Handys, ein Ton aus der Tonauswahl des Handys oder eine **eigene Audiodatei** (z. B. MP3, bis 5 MB, ab Android 10). Antippen spielt den Ton zur Probe ab.
+- **„Mit Weckerlautstärke“:** Auf Wunsch klingen Erinnerungen so laut wie dein Wecker, auch wenn das Handy leise oder auf Vibration gestellt ist.
+- Backups heißen jetzt `medinizer-backup-….json`. Ältere Backups lassen sich weiterhin laden.
 
 ### Funktionen
 - **Evidenzbasierte Übungsbibliothek** mit 40 Übungen aus acht Übungsformen, deren Wirkung bei Rücken- bzw. Nackenschmerzen in Leitlinien, Cochrane-Reviews oder großen Studien belegt ist: Pilates, Stabilisation, Kräftigung, Yoga, Dehnung, McKenzie, Gehen sowie Nacken & Schultern.
@@ -24,7 +24,7 @@ RückenPlan erinnert dich an deine täglichen Rückenübungen, führt dich mit T
 3. Die Frage nach **„Unbekannte Apps installieren“** erlauben und, falls Play Protect warnt, **„Trotzdem installieren“** wählen.
 4. RückenPlan öffnen und den Einrichtungsassistenten durchgehen.
 
-Damit Erinnerungen zuverlässig ankommen: In der App „Wecker & Erinnerungen“ erlauben und die Akku-Optimierung ausschalten (Knöpfe in der App). Außerdem unter **Einstellungen › Akku › Hintergrundnutzungslimits › „Nie schlafende Apps“** RückenPlan hinzufügen.
+Damit Erinnerungen zuverlässig ankommen und gut zu hören sind: In der App „Wecker & Erinnerungen“ erlauben und die Akku-Optimierung ausschalten (Knöpfe in der App). Außerdem unter **Einstellungen › Akku › Hintergrundnutzungslimits › „Nie schlafende Apps“** RückenPlan hinzufügen.
 
 Spätere Versionen einfach über die alte installieren – die Daten bleiben erhalten.
 

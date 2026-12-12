@@ -28,6 +28,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import de.fitplan.app.core.logic.dueSupplements
+import de.fitplan.app.core.model.ReminderSound
 import de.fitplan.app.core.model.ThemeMode
 import de.fitplan.app.core.model.TimeSlot
 import kotlinx.coroutines.runBlocking
@@ -113,7 +114,7 @@ class SmokeTest {
 
     private fun walkThrough() {
         // Einrichtung
-        waitForText("Willkommen bei RückenPlan")
+        waitForText("Willkommen bei Medinizer")
         compose.onNodeWithText("Wie dürfen wir dich nennen? (optional)").performTextInput("Mo")
         screenshot("01_willkommen")
         compose.onNodeWithText("Los geht's").performClick()
@@ -229,6 +230,22 @@ class SmokeTest {
         listOf("Töne", "Vibration", "Sprachansagen", "Supplement-Erinnerungen", "Vorrats-Warnungen").forEach { label ->
             scrollTo(label)
             compose.onNodeWithText(label).performClick()
+        }
+        // Erinnerungston: Gong wählen und Weckerlautstärke einschalten – die Kanäle bekommen den neuen Ton.
+        scrollTo("Erinnerungston")
+        compose.onNodeWithText("Erinnerungston").performClick()
+        waitForText("Antippen zum Probehören.")
+        compose.onNodeWithText("Gong").performClick()
+        compose.onNodeWithText("Fertig").performClick()
+        scrollTo("Mit Weckerlautstärke")
+        compose.onNodeWithText("Mit Weckerlautstärke").performClick()
+        compose.waitUntil(5_000) {
+            val settings = runBlocking { app.repository.current() }.settings
+            settings.reminderSound == ReminderSound.GONG && settings.reminderAlarmVolume
+        }
+        val channels = NotificationManagerCompat.from(compose.activity)
+        compose.waitUntil(5_000) {
+            channels.getNotificationChannel("workout_gong_laut") != null && channels.getNotificationChannel("workout_signal") == null
         }
         scrollTo("Dunkel")
         listOf("Dunkel", "Hell", "System").forEach { compose.onNodeWithText(it).performClick() }

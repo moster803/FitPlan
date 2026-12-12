@@ -51,17 +51,17 @@ jobs:
       - name: APK und App-Bundle umbenennen
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/RueckenPlan.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/RueckenPlan.aab
+          cp app/build/outputs/apk/release/app-release.apk dist/Medinizer.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/Medinizer.aab
           ls -la dist/
 
       - name: APK und App-Bundle hochladen
         uses: actions/upload-artifact@v5
         with:
-          name: RueckenPlan-app
+          name: Medinizer-app
           path: |
-            dist/RueckenPlan.apk
-            dist/RueckenPlan.aab
+            dist/Medinizer.apk
+            dist/Medinizer.aab
 
       - name: Berichte hochladen
         if: always()
@@ -312,7 +312,7 @@ jobs:
         if: steps.version.outputs.tag != ''
         uses: actions/download-artifact@v5
         with:
-          name: RueckenPlan-app
+          name: Medinizer-app
           path: dist
 
       # Veröffentlicht wird nur, was mit dem Release-Schlüssel signiert ist – nie ein Debug-Build.
@@ -332,7 +332,7 @@ jobs:
             fi
           done
           echo "apksigner: ${apksigner:-nicht gefunden}"
-          "$apksigner" verify --print-certs dist/RueckenPlan.apk 2>&1 | tee certs.txt
+          "$apksigner" verify --print-certs dist/Medinizer.apk 2>&1 | tee certs.txt
           actual=$(grep -oiE 'SHA-256 digest: [0-9a-f]{64}' certs.txt | head -n 1 | awk '{print tolower($3)}' || true)
           echo "Zertifikat der APK: ${actual:-keins}"
           if [[ "$actual" != "$RELEASE_CERT_SHA256" ]]; then
@@ -340,7 +340,7 @@ jobs:
             exit 1
           fi
           # Das App-Bundle ist per JAR-Signatur signiert; Google Play merkt sich dieses Zertifikat als Upload-Schlüssel.
-          keytool -printcert -jarfile dist/RueckenPlan.aab 2>&1 | tee aab-certs.txt
+          keytool -printcert -jarfile dist/Medinizer.aab 2>&1 | tee aab-certs.txt
           bundle=$(grep -oE 'SHA256: [0-9A-Fa-f:]{95}' aab-certs.txt | head -n 1 | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f' || true)
           echo "Zertifikat des App-Bundles: ${bundle:-keins}"
           if [[ "$bundle" != "$RELEASE_CERT_SHA256" ]]; then
@@ -355,8 +355,8 @@ jobs:
           tag_name: ${{ steps.version.outputs.tag }}
           # Fehlt der Tag noch, legt die Action ihn auf dem gebauten Commit an.
           target_commitish: ${{ github.sha }}
-          name: RückenPlan ${{ steps.version.outputs.tag }}
+          name: Medinizer ${{ steps.version.outputs.tag }}
           body_path: .github/release-notes.md
           files: |
-            dist/RueckenPlan.apk
-            dist/RueckenPlan.aab
+            dist/Medinizer.apk
+            dist/Medinizer.aab

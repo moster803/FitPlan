@@ -149,6 +149,10 @@ val DEFAULT_SLOT_TIMES: Map<TimeSlot, Int> = mapOf(
     TimeSlot.NIGHT to 22 * 60,
 )
 
+/** Erinnerungston: vier mitgelieferte Töne, der Standardton des Handys oder ein eigener Ton. */
+@Serializable
+enum class ReminderSound { SIGNAL, RING, GONG, CHIME, SYSTEM, CUSTOM }
+
 @Serializable
 data class Settings(
     val onboardingDone: Boolean = false,
@@ -162,6 +166,13 @@ data class Settings(
     val vibration: Boolean = true,
     val voice: Boolean = true,
     val getReadySeconds: Int = 5,
+    /** Ton der Training- und Supplement-Erinnerungen. */
+    val reminderSound: ReminderSound = ReminderSound.SIGNAL,
+    /** Bei [ReminderSound.CUSTOM]: Adresse (URI) und Anzeigename des gewählten Tons. */
+    val customSoundUri: String = "",
+    val customSoundName: String = "",
+    /** Erinnerungen über den Wecker-Kanal abspielen: so laut wie der Wecker, auch wenn das Handy leise gestellt ist. */
+    val reminderAlarmVolume: Boolean = false,
 ) {
     fun slotMinute(slot: TimeSlot): Int = slotTimes[slot] ?: DEFAULT_SLOT_TIMES.getValue(slot)
 }
