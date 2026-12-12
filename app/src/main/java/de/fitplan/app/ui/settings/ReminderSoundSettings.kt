@@ -63,6 +63,7 @@ fun ReminderSoundRows(settings: Settings, snackbar: SnackbarHostState, update: (
     var playing by remember { mutableStateOf<Ringtone?>(null) }
     val messageImportFailed = stringResource(R.string.sound_import_failed)
     val pickerTitle = stringResource(R.string.sound_title)
+    val customLabel = stringResource(R.string.sound_custom)
 
     fun stopPreview() {
         runCatching { playing?.stop() }
@@ -85,7 +86,7 @@ fun ReminderSoundRows(settings: Settings, snackbar: SnackbarHostState, update: (
         if (result.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
         val uri = result.data?.let { IntentCompat.getParcelableExtra(it, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java) }
             ?: return@rememberLauncherForActivityResult
-        chooseCustom(uri, ReminderSounds.ringtoneTitle(context, uri) ?: context.getString(R.string.sound_custom))
+        chooseCustom(uri, ReminderSounds.ringtoneTitle(context, uri) ?: customLabel)
     }
     val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { source ->
         if (source == null) return@rememberLauncherForActivityResult
