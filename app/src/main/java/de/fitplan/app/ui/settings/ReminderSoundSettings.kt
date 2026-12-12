@@ -88,9 +88,11 @@ fun ReminderSoundRows(settings: Settings, snackbar: SnackbarHostState, update: (
         chooseCustom(uri, ReminderSounds.ringtoneTitle(context, uri) ?: context.getString(R.string.sound_custom))
     }
     val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { source ->
-        if (source == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return@rememberLauncherForActivityResult
+        if (source == null) return@rememberLauncherForActivityResult
         scope.launch {
-            val imported = withContext(Dispatchers.IO) { runCatching { ReminderSounds.importCustom(context, source) }.getOrNull() }
+            val imported = withContext(Dispatchers.IO) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) runCatching { ReminderSounds.importCustom(context, source) }.getOrNull() else null
+            }
             if (imported == null) {
                 snackbar.showSnackbar(messageImportFailed)
             } else {
